@@ -1,0 +1,13 @@
+__pycache__/
+.DS_Store
+external_data/
+original/
+archive/
+cache/
+results/
+results_smoke/
+figures/
+figures_smoke/
+*.log
+run_log*.txt
+manuscript_*.md

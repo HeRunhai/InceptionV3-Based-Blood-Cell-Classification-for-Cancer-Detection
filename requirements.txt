@@ -1,0 +1,10 @@
+# versions used for the revision (Python 3.14, Apple M5, macOS)
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.1.0
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pillow==13.0.0
+pyarrow==26.0.1
