@@ -1,4 +1,4 @@
-"""Nature-style figures (183 mm wide, Arial, 5.5-7 pt, vector except micrographs) with one source-data table per panel."""
+"""Nature-style figures (183 mm wide, Arial, 6–7 pt with 8 pt panel letters, vector except micrographs) with one source-data table per panel."""
 import json
 
 import matplotlib
@@ -19,8 +19,8 @@ MM = 1 / 25.4
 W = 183                                                # Nature double column (mm)
 plt.rcParams.update({
     "font.family": "Arial", "font.size": 7, "axes.labelsize": 7, "axes.titlesize": 7, "xtick.labelsize": 6,
-    "ytick.labelsize": 6, "legend.fontsize": 6, "axes.linewidth": 0.6, "xtick.major.width": 0.6,
-    "ytick.major.width": 0.6, "xtick.major.size": 2.5, "ytick.major.size": 2.5, "lines.linewidth": 1.0,
+    "ytick.labelsize": 6, "legend.fontsize": 6, "axes.linewidth": 0.8, "xtick.major.width": 0.8,
+    "ytick.major.width": 0.8, "xtick.major.size": 2.5, "ytick.major.size": 2.5, "lines.linewidth": 1.0,
     "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False, "svg.fonttype": "none",
     "pdf.fonttype": 42, "savefig.dpi": 600, "axes.unicode_minus": True,
     # exponents via mathtext drawn in Arial (Arial has no superscript minus, 4 or 5)
@@ -33,7 +33,7 @@ SOURCE_COL = {"Munich": "#000000", "Barcelona": "#56B4E9"}
 # models are told apart by grey level and position, never by a class colour
 MODEL_COL = {"frozen": "#C8C8C8", "default": "#6E6E6E", "default_control_seeds": "#6E6E6E", "selected": "#000000",
              "no_colour_aug": "#9A9A9A", "cell_only": "#9A9A9A", "background_only": "#9A9A9A"}
-NAME_OF = {"default": "a-priori", "selected": "GSECA-selected"}
+NAME_OF = {"default": "fixed", "selected": "GSECA-selected"}
 CELL_LABEL = {**dict(zip(C.CLASSES, [l.lower() for l in C.CLASS_LABELS])), **{v: v for v in C.BARC_OTHER.values()},
               "seg_neutrophil": "segmented\nneutrophil", "band neutrophil": "band\nneutrophil"}
 # learning rate is ordered, so it gets a sequential palette that cannot be mistaken for a class colour
@@ -48,7 +48,7 @@ def seed_text(seeds):
 def lr_label(lr):
     return rf"10$^{{{int(round(np.log10(lr)))}}}$"
 GREY = "#999999"
-SHORT = dict(zip(C.CLASSES, ["Baso", "Ery", "Mono", "Myelo", "Neut"]))
+SHORT = dict(zip(C.CLASSES, ["Baso", "Ery", "Mono", "Blast", "Neut"]))
 OTHER_LABEL = {"lymphocyte": "Lymphocyte", "eosinophil": "Eosinophil", "band neutrophil": "Band neutrophil",
                "promyelocyte": "Promyelocyte", "myelocyte": "Myelocyte", "metamyelocyte": "Metamyelocyte"}
 
@@ -104,7 +104,7 @@ def heat(ax, vals, shade, vmax, white_above):
                   edgecolors="white", linewidth=0.4, rasterized=False)
     ax.set_xlim(-0.5, m - 0.5); ax.set_ylim(n - 0.5, -0.5)
     for (i, j), v in np.ndenumerate(vals):
-        ax.text(j, i, f"{v:,}" if v else "0", ha="center", va="center", fontsize=5.5,
+        ax.text(j, i, f"{v:,}" if v else "0", ha="center", va="center", fontsize=6,
                 color="white" if shade[i, j] > white_above else ("#AAAAAA" if not v else "black"))
 
 
@@ -145,14 +145,14 @@ for j, c in enumerate(C.CLASSES):
         a_rows.append(dict(source="Barcelona", cls=c, file=e.image_id))
     else:
         ax.set_facecolor("#F4F4F4"); ax.spines[:].set_visible(False)
-        ax.text(0.5, 0.5, "not in the\nBarcelona\ncollection", ha="center", va="center", fontsize=5.5, color="#666666", transform=ax.transAxes)
+        ax.text(0.5, 0.5, "Absent in\nBarcelona", ha="center", va="center", fontsize=6, color="#666666", transform=ax.transAxes)
     if j == 0:                                          # 10 um scale bars: black with a white edge, visible on any background
         for top in (7, 26):
             bx = axes(fig, H1, 14, top, 17.5, 17.5)
             bx.set_xlim(0, C.IMG); bx.set_ylim(C.IMG, 0); bx.axis("off")
             bx.plot([14, 14 + 10 * PX_PER_UM_299], [C.IMG - 18] * 2, color="black", lw=1.6, solid_capstyle="butt",
                     path_effects=[pe_.Stroke(linewidth=2.6, foreground="white"), pe_.Normal()])
-        fig.text(14 / W, 1 - 44.5 / H1, "Scale bar 10 µm", fontsize=5.5, va="top")
+        fig.text(14 / W, 1 - 44.5 / H1, "Scale bar 10 µm", fontsize=6, va="top")
 for top, lab in [(15.75, "Munich\n(internal)"), (34.75, "Barcelona\n(external)")]:
     fig.text(12 / W, 1 - top / H1, lab, fontsize=6, ha="right", va="center")
 letter(fig, H1, 2, 2, "a")
@@ -192,8 +192,8 @@ for v, lab, col, ls in [(m_um, f"Munich (n = {len(m_um)})", SOURCE_COL["Munich"]
     ax.step(bins[:-1], h, where="post", color=col, ls=ls, lw=0.9, label=lab)
 ax.set_xlabel("Red-cell diameter (µm, Munich scale)")
 ax.set_ylabel("Density")
-ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=5.5, borderaxespad=0, handlelength=1.6)
-ax.text(0.98, 0.95, f"scale factor {sc_['scale_factor']:.3f}", transform=ax.transAxes, ha="right", va="top", fontsize=5.5)
+ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=6, borderaxespad=0, handlelength=1.6)
+ax.text(0.98, 0.95, f"scale factor {sc_['scale_factor']:.3f}", transform=ax.transAxes, ha="right", va="top", fontsize=6)
 letter(fig, H1, 2, 52, "c")
 SRC["c"] = rbc.assign(diameter_um_before_matching=rbc.rbc_diameter_px / C.MUNICH_PX_PER_UM,
                       diameter_um_after_matching=np.where(rbc.source == "Munich", rbc.rbc_diameter_px, rbc.rbc_diameter_px * sc_["scale_factor"]) / C.MUNICH_PX_PER_UM)
@@ -230,7 +230,7 @@ ax.set_ylim(top=d.brightness.max() + 18)
 ax.set_xlabel("Background B − R")
 ax.set_ylabel("Background brightness")
 ax.legend([Line2D([], [], ls="", marker="o", color=CLASS_COL[c], ms=2.5) for c in C.CLASSES], [SHORT[c] for c in C.CLASSES],
-          loc="lower left", bbox_to_anchor=(0, 1.0), ncol=5, fontsize=5.5, handletextpad=0.05, columnspacing=0.5, borderaxespad=0)
+          loc="lower left", bbox_to_anchor=(0, 1.0), ncol=5, fontsize=6, handletextpad=0.05, columnspacing=0.5, borderaxespad=0)
 letter(fig, H1, 64, 52, "d")
 SRC["d"] = d
 
@@ -251,7 +251,7 @@ for i, (lab, v, ci, col) in enumerate(rows):
     y = len(rows) - 1 - i
     ax.errorbar(v * 100, y, xerr=err(v, ci) if ci else None, fmt="o", ms=3, mfc=col, mec="black", mew=0.6, ecolor="black", elinewidth=0.8, capsize=0)
 ax.axvline(20, color=GREY, ls="--", lw=0.5)
-ax.text(21, len(rows) - 0.55, "chance", fontsize=5.5, color=GREY, va="bottom")
+ax.text(21, len(rows) - 0.55, "Uniform guess", fontsize=6, color="#555555", va="bottom")
 ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[0] for r in rows][::-1], linespacing=1.1)
 ax.set_xlim(0, 100); ax.set_ylim(-0.6, len(rows) - 0.3)
 ax.set_xlabel("Munich test balanced\naccuracy (%)")
@@ -282,7 +282,7 @@ if "gseca" in S:
     hit = lg[(lg.lr == sel["lr"]) & (lg.batch_size == sel["batch_size"]) & (lg.epochs == sel["epochs"])].iloc[0]
     ax.scatter(hit.order, hit.val_loss, s=40, facecolor="none", edgecolor="black", lw=0.8, zorder=4)
     ax.annotate(f"selected: LR {lr_label(sel['lr'])},\nbatch {sel['batch_size']}, {sel['epochs']} epochs", (hit.order, hit.val_loss),
-                xytext=(0.40, 0.70), textcoords="axes fraction", fontsize=5.5, arrowprops=dict(arrowstyle="-", lw=0.5))
+                xytext=(0.40, 0.70), textcoords="axes fraction", fontsize=6, arrowprops=dict(arrowstyle="-", lw=0.5))
     ax.set_yscale("log")
     ax.yaxis.set_major_locator(matplotlib.ticker.LogLocator(subs=(1, 2, 5)))     # 0.1, 0.2, 0.5, 1, 2, 5 ... labelled
     ax.yaxis.set_major_formatter(PLAIN); ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
@@ -292,7 +292,7 @@ if "gseca" in S:
     ax.legend([Line2D([], [], ls="", marker="o", color=LR_COL[lr], ms=3) for lr in lrs] +
               [Line2D([], [], ls="", marker="o", color=GREY, ms=np.sqrt(8 + b / 2)) for b in bss],
               [f"LR {lr_label(lr)}" for lr in lrs] + [f"batch {b}" for b in bss], loc="lower left",
-              bbox_to_anchor=(0, 1.0), ncol=3, fontsize=5.5, handletextpad=0.1, columnspacing=0.6, borderaxespad=0)
+              bbox_to_anchor=(0, 1.0), ncol=3, fontsize=6, handletextpad=0.1, columnspacing=0.6, borderaxespad=0)
     SRC["a"] = lg
 ax.set_xlabel("Candidate (search order)")
 ax.set_ylabel("Validation loss (CE per image)")
@@ -300,7 +300,7 @@ letter(fig, H2, 2, 2, "a")
 
 H = pd.read_csv(C.OUT / "training_histories.csv")
 curves = []
-for x, cols, lab, panel in [(80, [("train_loss", "-", "Training (class-weighted, running)"), ("val_loss_unweighted", "--", "Validation (per image)")], "Cross-entropy", "b"),
+for x, cols, lab, panel in [(80, [("train_loss", "-", "Training (weighted)"), ("val_loss_unweighted", "--", "Validation")], "Cross-entropy", "b"),
                             (140, [("val_bal_acc", "--", "Validation")], "Validation balanced accuracy (%)", "c")]:
     ax = axes(fig, H2, x, 16, 40, 34)
     for mk in ("default", "selected"):
@@ -310,7 +310,7 @@ for x, cols, lab, panel in [(80, [("train_loss", "-", "Training (class-weighted,
         for col, ls, l in cols:
             g = hp.groupby("epoch")[col]
             k = 100 if panel == "c" else 1
-            ax.plot(g.mean().index, g.mean() * k, ls=ls, color=MODEL_COL[mk], lw=0.9, label=f"{'GSECA-selected' if mk == 'selected' else 'A-priori'}, {l[0].lower() + l[1:]}")
+            ax.plot(g.mean().index, g.mean() * k, ls=ls, color=MODEL_COL[mk], lw=0.9, label=f"{'GSECA-selected' if mk == 'selected' else 'Fixed'}, {l[0].lower() + l[1:]}")
             ax.fill_between(g.mean().index, g.min() * k, g.max() * k, color=MODEL_COL[mk], alpha=0.15, lw=0)
             curves.append(pd.DataFrame(dict(panel=panel, model=mk, quantity=col, epoch=g.mean().index, mean=g.mean().values * k,
                                             min=g.min().values * k, max=g.max().values * k, n_seeds=g.count().values)))
@@ -323,10 +323,10 @@ for x, cols, lab, panel in [(80, [("train_loss", "-", "Training (class-weighted,
             ax.yaxis.set_major_formatter(PLAIN)
             ax.yaxis.set_minor_locator(matplotlib.ticker.LogLocator(subs=(1, 1.5, 2, 3, 5, 7)))
             ax.yaxis.set_minor_formatter(PLAIN)
-            ax.tick_params(axis="y", which="minor", labelsize=5.5)
+            ax.tick_params(axis="y", which="minor", labelsize=6)
         else:
             ax.yaxis.set_major_formatter(PLAIN); ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=1, fontsize=5.5, borderaxespad=0, handlelength=2.2)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=1, fontsize=6, borderaxespad=0, handlelength=2.2)
     letter(fig, H2, x - 12, 2, panel)
 SRC["bc"] = pd.concat(curves)
 save(fig, "Figure2_search_and_training")
@@ -349,11 +349,11 @@ for i, c in enumerate(C.CLASSES):
     ax.errorbar(r["recall"] * 100, y + 0.13, xerr=err(r["recall"], r["recall_ci"]), fmt="o", ms=3, color=CLASS_COL[c], elinewidth=0.8, capsize=0)
     ax.errorbar(r["specificity"] * 100, y - 0.13, xerr=err(r["specificity"], r["specificity_ci"]), fmt="s", ms=2.6, mfc="white",
                 color=CLASS_COL[c], mew=0.7, elinewidth=0.8, capsize=0)
-    ax.text(1.05, y, f"{r['support']}", transform=ax.get_yaxis_transform(), fontsize=5.5, va="center")
+    ax.text(1.05, y, f"{r['support']}", transform=ax.get_yaxis_transform(), fontsize=6, va="center")
     rows.append(dict(cls=c, n=r["support"], recall_pct=100 * r["recall"], recall_ci_low_pct=100 * r["recall_ci"][0],
                      recall_ci_high_pct=100 * r["recall_ci"][1], specificity_pct=100 * r["specificity"],
                      specificity_ci_low_pct=100 * r["specificity_ci"][0], specificity_ci_high_pct=100 * r["specificity_ci"][1]))
-ax.text(1.05, 4.75, "n", transform=ax.get_yaxis_transform(), fontsize=5.5, va="bottom", style="italic")
+ax.text(1.05, 4.75, "n", transform=ax.get_yaxis_transform(), fontsize=6, va="bottom", style="italic")
 ax.set_yticks(range(5)); ax.set_yticklabels([SHORT[c] for c in C.CLASSES][::-1])
 colour_ticks(ax.get_yticklabels(), C.CLASSES[::-1])
 lo = min(min(r["recall_ci"][0], r["specificity_ci"][0]) for r in pi["per_class"].values())
@@ -361,7 +361,7 @@ x0 = max(0, np.floor(lo * 10) * 10)
 ax.set_xlim(x0 - (100 - x0) * 0.03, 100 + (100 - x0) * 0.03); ax.set_ylim(-0.6, 4.6)
 ax.set_xlabel("Per-class rate (%), 95% CI")
 ax.legend([Line2D([], [], ls="", marker="o", color="black", ms=3), Line2D([], [], ls="", marker="s", mfc="white", color="black", ms=2.6)],
-          ["Recall", "Specificity"], loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=5.5, borderaxespad=0, handletextpad=0.1)
+          ["Recall", "Specificity"], loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=6, borderaxespad=0, handletextpad=0.1)
 letter(fig, H3, 52, 2, "b")
 SRC["b"] = pd.DataFrame(rows)
 
@@ -386,7 +386,7 @@ ax.plot([0, 1], [0, 1], color=GREY, ls="--", lw=0.5)
 ax.scatter(1 - bl["specificity"], bl["sensitivity"], s=14, color="black", zorder=4, label="Predicted class (argmax)")
 ax.set_xlabel("1 − specificity"); ax.set_ylabel("Sensitivity, myeloblast vs others")
 ax.set_xlim(-0.01, 1); ax.set_ylim(0, 1.01)
-ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=5.5, borderaxespad=0, handletextpad=0.1)
+ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=6, borderaxespad=0, handletextpad=0.1)
 # inset: the top-left corner, placed below the diagonal, ticks on its right
 ins = ax.inset_axes([0.52, 0.17, 0.38, 0.30])          # raised so its tick labels clear the main x axis
 ins.fill_between(grid, np.percentile(boot, 2.5, 0), np.percentile(boot, 97.5, 0), color=CLASS_COL["myeloblast"], alpha=0.25, lw=0)
@@ -395,7 +395,7 @@ ins.scatter(1 - bl["specificity"], bl["sensitivity"], s=8, color="black", zorder
 ins.set_xlim(0, np.ceil(max(0.1, 1 - bl["specificity"] + 0.02) * 20) / 20)
 ins.set_ylim(np.floor(min(0.9, bl["sensitivity"] - 0.03) * 20) / 20, 1.0)                  # limits on a 0.05 grid
 ins.yaxis.tick_right()
-ins.tick_params(labelsize=5.5, length=1.5); ins.spines[:].set_visible(True); ins.spines[:].set_linewidth(0.5)
+ins.tick_params(labelsize=6, length=1.5); ins.spines[:].set_visible(True); ins.spines[:].set_linewidth(0.5)
 x1, y0 = ins.get_xlim()[1], ins.get_ylim()[0]
 ins.set_xticks([0, x1]); ins.set_yticks([y0, 1.0])
 ins.xaxis.set_major_formatter(PLAIN); ins.yaxis.set_major_formatter(PLAIN)
@@ -407,15 +407,15 @@ SRC["c"] = pd.DataFrame(dict(fpr=grid, tpr_lo=np.percentile(boot, 2.5, 0), tpr_h
 ax = axes(fig, H3, 158, 12, 23, 34)
 rel = np.array(reliability(P, yv))                     # the 15 equal-width bins of the ECE
 lo3 = min(0.4, np.floor(rel[:, :2].min() * 10) / 10)
-size = lambda n: 2 + 30 * np.sqrt(n / len(yv))
+size = lambda n: 32 * np.sqrt(n / len(yv))
 ax.plot([lo3, 1], [lo3, 1], color=GREY, lw=0.5, ls="--")
 ax.scatter(rel[:, 0], rel[:, 1], s=size(rel[:, 3]), color="black", zorder=3)
 ax.set_xlim(lo3 - 0.02, 1.03); ax.set_ylim(lo3 - 0.02, 1.03)
 ax.set_xlabel("Mean confidence"); ax.set_ylabel("Observed accuracy")
-ax.text(0, 1.04, f"ECE {pi['ece']:.3f}\nclass-balanced {pi['ece_balanced']:.3f}", fontsize=5.5, ha="left", va="bottom",
+ax.text(0, 1.04, f"ECE {pi['ece']:.3f}\nclass-balanced {pi['ece_balanced']:.3f}", fontsize=6, ha="left", va="bottom",
         transform=ax.transAxes)
 ax.legend([Line2D([], [], ls="", marker="o", color="black", ms=np.sqrt(size(n_))) for n_ in (10, 100, 1000)],
-          ["10", "100", "1,000"], title="images per bin", title_fontsize=5.5, loc="best", fontsize=5.5,   # placed where it hides fewest bins
+          ["10", "100", "1,000"], title="Images per bin", title_fontsize=6, loc="lower right", bbox_to_anchor=(1, 0.065), fontsize=6,   # away from low-confidence bins
           handletextpad=0.3, labelspacing=0.5, borderaxespad=0.2)
 letter(fig, H3, 146, 2, "d")
 SRC["d"] = pd.DataFrame(rel, columns=["mean_confidence", "accuracy", "weight_share", "n"])
@@ -444,13 +444,13 @@ for i, c in enumerate(C.CLASSES):
                     color=CLASS_COL[c], elinewidth=0.8, capsize=0)
         rows.append(dict(cls=c, set="external", recall_pct=100 * q["recall"], ci_low_pct=100 * q["recall_ci"][0], ci_high_pct=100 * q["recall_ci"][1], n=q["n"]))
     else:
-        ax.text(2, y - 0.38, "no external images", fontsize=5.5, va="center", color="#666666")
+        ax.text(2, y - 0.38, "no external images", fontsize=6, va="center", color="#666666")
 ax.set_yticks(range(5)); ax.set_yticklabels([SHORT[c] for c in C.CLASSES][::-1])
 colour_ticks(ax.get_yticklabels(), C.CLASSES[::-1])
 ax.set_xlim(0, 101); ax.set_ylim(-0.6, 4.6)
 ax.set_xlabel("Recall (%), 95% CI")
 ax.legend([Line2D([], [], ls="", marker="o", color="black", ms=3), Line2D([], [], ls="", marker="D", mfc="white", color="black", ms=2.8)],
-          ["Munich test", "Barcelona external"], loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=5.5, borderaxespad=0, handletextpad=0.1)
+          ["Munich test", "Barcelona external"], loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=6, borderaxespad=0, handletextpad=0.1)
 letter(fig, H4, 54, 2, "b")
 SRC["b"] = pd.DataFrame(rows)
 
@@ -465,13 +465,13 @@ for c, q in sorted(pe["other_groups"].items(), key=lambda kv: kv[1]["called_blas
 for i, (lab, v, ci, n, col) in enumerate(rows):
     y = len(rows) - 1 - i
     ax.errorbar(v * 100, y, xerr=err(v, ci), fmt="o", ms=2.8, color=col, elinewidth=0.8, capsize=0)
-    ax.text(1.03, y, f"{n:,}", transform=ax.get_yaxis_transform(), fontsize=5.5, va="center")
-ax.text(1.03, len(rows) - 0.4, "n", transform=ax.get_yaxis_transform(), fontsize=5.5, va="bottom", style="italic")
+    ax.text(1.03, y, f"{n:,}", transform=ax.get_yaxis_transform(), fontsize=6, va="center")
+ax.text(1.03, len(rows) - 0.4, "n", transform=ax.get_yaxis_transform(), fontsize=6, va="bottom", style="italic")
 ref = 1 - pi["blast"]["specificity"]
 ax.axvline(ref * 100, color=CLASS_COL["myeloblast"], ls="--", lw=0.6)
-ax.text(ref * 100, len(rows) - 0.3, " Munich test,\n non-blasts", fontsize=5.5, color="black", va="bottom")
+ax.text(ref * 100, len(rows) - 0.3, " Munich test,\n non-blasts", fontsize=6, color="black", va="bottom")
 ax.axhline(len(rows) - len(SHARED) - 0.5, color="#DDDDDD", lw=0.5)
-ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=5.5)
+ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=6)
 ax.set_xlim(left=0); ax.set_ylim(-0.6, len(rows) - 0.4)
 ax.set_xlabel("Called myeloblast (%), 95% CI")
 letter(fig, H4, 112, 2, "c")
@@ -483,9 +483,9 @@ rows = []
 if "full" in S["frozen"]:
     f_ = S["frozen"]["full"]
     rows.append(("Frozen CNN + logistic head", f_["balanced_accuracy"], f_.get("balanced_accuracy_ci"), f_["external"]["balanced_accuracy"], None, MODEL_COL["frozen"], "o"))
-for k, lab in [("selected", "Fine-tuned, GSECA-selected"), ("default", "Fine-tuned, a-priori"),
-               ("default_control_seeds", "Fine-tuned, a-priori"), ("no_colour_aug", "A-priori, no colour augm."),
-               ("cell_only", "A-priori, surround masked"), ("background_only", "A-priori, centre masked")]:
+for k, lab in [("selected", "Fine-tuned, GSECA-selected"), ("default", "Fine-tuned, fixed"),
+               ("default_control_seeds", "Fine-tuned, fixed"), ("no_colour_aug", "Fixed, no colour augm."),
+               ("cell_only", "Fixed, surround masked"), ("background_only", "Fixed, centre masked")]:
     g = model(k)
     if g:
         rows.append((f"{lab} ({seed_text(g['seeds'])})", g["internal"]["balanced_accuracy"], g["internal"]["balanced_accuracy_ci"], g["external"]["balanced_accuracy"],
@@ -501,12 +501,12 @@ for i, (lab, vi, cii, ve, cie, col, mk) in enumerate(rows):
     ax.errorbar(ve * 100, y - 0.14, xerr=err(ve, cie) if cie else None, fmt="D", ms=2.8, mfc="white", color=col, mec="black" if col == MODEL_COL["frozen"] else col,
                 mew=0.8, elinewidth=0.8, capsize=0)
 ax.axvline(20, color=GREY, ls="--", lw=0.5)
-ax.text(21, len(rows) - 0.45, "chance (5 outputs)", fontsize=5.5, color="#777777", va="center")
+ax.text(21, len(rows) - 0.45, "Uniform guess (5 classes)", fontsize=6, color="#777777", va="center")
 ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[0] for r in rows][::-1])
 ax.set_xlim(0, 100); ax.set_ylim(-0.6, len(rows) - 0.2)
 ax.set_xlabel("Balanced accuracy (%), 95% CI")
 ax.legend([Line2D([], [], ls="", marker="o", color="black", ms=3), Line2D([], [], ls="", marker="D", mfc="white", color="black", ms=2.8)],
-          ["Munich test (5 classes)", "Barcelona external (4 classes)"], loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=5.5,
+          ["Munich test (5 classes)", "Barcelona external (4 classes)"], loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=6,
           borderaxespad=0, handletextpad=0.1)
 letter(fig, H4, 2, 52, "d")
 SRC["d"] = pd.DataFrame([(r[0], 100 * r[1], *ci_cols(r[2]), 100 * r[3], *ci_cols(r[4])) for r in rows],
@@ -527,7 +527,7 @@ for k in range(6):
         ax.imshow(bar_img[idx], interpolation="none")
         for sp in ax.spines.values():
             sp.set_visible(True); sp.set_color(SOURCE_COL["Barcelona"]); sp.set_linewidth(0.8)
-        ax.set_title(f"{CELL_LABEL.get(r.cls, r.cls)}\np = {r.p_blast:.2f}", fontsize=5.5, pad=1.5, linespacing=1.2)
+        ax.set_title(f"{CELL_LABEL.get(r.cls, r.cls)}\np = {r.p_blast:.2f}", fontsize=6, pad=1.5, linespacing=1.2)
         e_rows.append(dict(image_id=r.image_id, cls=r.cls, p_blast=r.p_blast))
         if k == 0:                                      # same physical scale as Figure 1a
             ax.plot([12, 12 + 10 * PX_PER_UM_299], [C.IMG - 18] * 2, color="black", lw=1.4, solid_capstyle="butt",
@@ -535,7 +535,7 @@ for k in range(6):
             ax.set_xlim(-0.5, C.IMG - 0.5); ax.set_ylim(C.IMG - 0.5, -0.5)
     else:
         ax.axis("off")
-fig.text(136 / W, 1 - 56 / H4, "Barcelona cells called myeloblast, highest\nmyeloblast probability first (bar 10 µm)", fontsize=5.5, va="bottom")
+fig.text(136 / W, 1 - 56 / H4, "Barcelona cells called myeloblast, highest\nmyeloblast probability first (bar 10 µm)", fontsize=6, va="bottom")
 letter(fig, H4, 128, 51, "e")
 SRC["e"] = pd.DataFrame(e_rows)
 save(fig, "Figure4_external_validation")

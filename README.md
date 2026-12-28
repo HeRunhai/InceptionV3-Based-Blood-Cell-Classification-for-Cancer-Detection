@@ -52,3 +52,11 @@ check it; they need the manuscript source, which is not part of this repository.
 | `code/07_evaluate.py`, `metrics.py` | metrics, intervals and paired comparisons |
 | `code/08_figures.py` | figures with one source-data table per panel |
 | `code/trainer.py` | model, training loop, resumable runs, prediction checks |
+
+## Publication figures
+
+After `python code/08_figures.py` has produced the source tables and SVGs,
+run `python code/publication_figures.py`. It reuses the same microscopy crops
+and evaluation results to render Figures 1–4 and S1 into `figures/publication/`.
+Install Arial before exporting. Use `--out` to choose another output directory.
+The SVG keeps labels and plotted marks editable and embeds the microscopy crops.
