@@ -439,11 +439,13 @@ def blood2():
         ax.scatter(row.order,row.val_loss,s=7+row.batch_size*.40,color=colors[row.lr],
                    lw=.65,marker="x" if row.diverged else "o",zorder=3)
     ax.scatter(hit.order,hit.val_loss,s=48,facecolor="none",edgecolor=INK,lw=.75,zorder=4)
-    ax.text(hit.order+.65,hit.val_loss*1.1,"Selected",va="bottom",fontsize=6,color=INK)
+    ax.annotate("Selected",xy=(hit.order,hit.val_loss*1.20),xytext=(hit.order,.195),
+                ha="center",va="bottom",fontsize=6,color=INK,
+                arrowprops={"arrowstyle":"-","color":INK,"lw":.55,"shrinkA":0,"shrinkB":1})
     ax.set(xlim=(.5,26.5),xticks=[1,5,10,15,20,25],yscale="log",ylim=(.082,7.5))
     ax.set_yticks([.1,.2,.5,1,2,5],["0.1","0.2","0.5","1","2","5"])
     ax.minorticks_off()
-    ax.set_ylabel("Validation cross-entropy",labelpad=2)
+    ax.set_ylabel("Validation cross-entropy (log)",labelpad=2)
     ax.set_xlabel("Candidate (search order)",labelpad=2)
     legend(fig,h,18,46.4,[Line2D([0],[0],ls="",marker="o",ms=3,color=colors[lr],
                                   label=np.format_float_positional(lr,trim="-")) for lr in lr_values],5)
@@ -457,7 +459,7 @@ def blood2():
            "Training loss is class-weighted.")
     header(fig,h,95,54.5,"c","Validation balanced accuracy",
            "Mean and range across the completed runs.")
-    for panel,x,ytext in [("b",19,"Cross-entropy"),("c",110,"Balanced accuracy (%)")]:
+    for panel,x,ytext in [("b",19,"Cross-entropy (log)"),("c",110,"Balanced accuracy (%)")]:
         ax=axes(fig,h,x,65,67,19.5)
         clean(ax)
         for (model,quantity),g in bc[bc.panel==panel].groupby(["model","quantity"],sort=False):

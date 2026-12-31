@@ -51,6 +51,7 @@ check it; they need the manuscript source, which is not part of this repository.
 | `code/06_predict.py` | scores the test and external images once, after all training |
 | `code/07_evaluate.py`, `metrics.py` | metrics, intervals and paired comparisons |
 | `code/08_figures.py` | figures with one source-data table per panel |
+| `code/publication_figures.py` | publication Figures 1–4 and S1 (editable SVG and 600 dpi PNG, requires Arial) |
 | `code/trainer.py` | model, training loop, resumable runs, prediction checks |
 
 ## Publication figures

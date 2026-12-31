@@ -10,15 +10,15 @@ import config as C
 ORIGINAL_ORDER = ["wang", "sharma", "salem", "jambhekar", "taherisadr", "maitra", "kutlu", "fanous",
                   "vgg", "resnet", "szegedy2015", "szegedy2016", "gseca"]          # numbering of the published article
 NEW_REFS = {
-    "acevedo2019": "Acevedo, A., Alférez, S., Merino, A., Puigví, L., & Rodellar, J. (2019). Recognition of peripheral blood cell images using convolutional neural networks. Computer Methods and Programs in Biomedicine, 180, 105020. https://doi.org/10.1016/j.cmpb.2019.105020",
-    "matek2019": "Matek, C., Schwarz, S., Spiekermann, K., & Marr, C. (2019). Human-level recognition of blast cells in acute myeloid leukaemia with convolutional neural networks. Nature Machine Intelligence, 1(11), 538–544. https://doi.org/10.1038/s42256-019-0101-9",
-    "zech": "Zech, J. R., Badgeley, M. A., Liu, M., Costa, A. B., Titano, J. J., & Oermann, E. K. (2018). Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study. PLOS Medicine, 15(11), e1002683. https://doi.org/10.1371/journal.pmed.1002683",
-    "geirhos": "Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M., & Wichmann, F. A. (2020). Shortcut learning in deep neural networks. Nature Machine Intelligence, 2(11), 665–673. https://doi.org/10.1038/s42256-020-00257-z",
-    "kaggle": "Kothwal, S. S. (2025). Blood Cell images for Cancer detection, version 2 [Data set]. Kaggle. https://www.kaggle.com/datasets/sumithsingh/blood-cell-images-for-cancer-detection [TO CONFIRM BY AUTHORS: access date]",
-    "acevedo2020": "Acevedo, A., Merino, A., Alférez, S., Molina, Á., Boldú, L., & Rodellar, J. (2020). A dataset of microscopic peripheral blood cell images for development of automatic recognition systems. Data in Brief, 30, 105474. https://doi.org/10.1016/j.dib.2020.105474",
-    "tcia": "Matek, C., Schwarz, S., Marr, C., & Spiekermann, K. (2019). A single-cell morphological dataset of leukocytes from AML patients and non-malignant controls [Data set]. The Cancer Imaging Archive. https://doi.org/10.7937/tcia.2019.36f5o9ld",
-    "zou": "Zou, G. Y., & Donner, A. (2008). Construction of confidence limits about effect measures: A general approach. Statistics in Medicine, 27(10), 1693–1702. https://doi.org/10.1002/sim.3095",
-    "tellez": "Tellez, D., Litjens, G., Bándi, P., Bulten, W., Bokhorst, J.-M., Ciompi, F., & van der Laak, J. (2019). Quantifying the effects of data augmentation and stain color normalization in convolutional neural networks for computational pathology. Medical Image Analysis, 58, 101544. https://doi.org/10.1016/j.media.2019.101544",
+    "acevedo2019": "Acevedo, A., Alférez, S., Merino, A., Puigví, L., & Rodellar, J. (2019). Recognition of peripheral blood cell images using convolutional neural networks. *Computer Methods and Programs in Biomedicine*, *180*, 105020. https://doi.org/10.1016/j.cmpb.2019.105020",
+    "matek2019": "Matek, C., Schwarz, S., Spiekermann, K., & Marr, C. (2019). Human-level recognition of blast cells in acute myeloid leukaemia with convolutional neural networks. *Nature Machine Intelligence*, *1*(11), 538–544. https://doi.org/10.1038/s42256-019-0101-9",
+    "zech": "Zech, J. R., Badgeley, M. A., Liu, M., Costa, A. B., Titano, J. J., & Oermann, E. K. (2018). Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study. *PLOS Medicine*, *15*(11), e1002683. https://doi.org/10.1371/journal.pmed.1002683",
+    "geirhos": "Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M., & Wichmann, F. A. (2020). Shortcut learning in deep neural networks. *Nature Machine Intelligence*, *2*(11), 665–673. https://doi.org/10.1038/s42256-020-00257-z",
+    "kaggle": "Kothwal, S. S. (2025). *Blood cell images for cancer detection* (Version 2) [Data set]. Kaggle. https://www.kaggle.com/datasets/sumithsingh/blood-cell-images-for-cancer-detection",
+    "acevedo2020": "Acevedo, A., Merino, A., Alférez, S., Molina, Á., Boldú, L., & Rodellar, J. (2020). A dataset of microscopic peripheral blood cell images for development of automatic recognition systems. *Data in Brief*, *30*, 105474. https://doi.org/10.1016/j.dib.2020.105474",
+    "tcia": "Matek, C., Schwarz, S., Marr, C., & Spiekermann, K. (2019). *A single-cell morphological dataset of leukocytes from AML patients and non-malignant controls* (Version 1) [Data set]. The Cancer Imaging Archive. https://doi.org/10.7937/tcia.2019.36f5o9ld",
+    "zou": "Zou, G. Y., & Donner, A. (2008). Construction of confidence limits about effect measures: A general approach. *Statistics in Medicine*, *27*(10), 1693–1702. https://doi.org/10.1002/sim.3095",
+    "tellez": "Tellez, D., Litjens, G., Bándi, P., Bulten, W., Bokhorst, J.-M., Ciompi, F., & van der Laak, J. (2019). Quantifying the effects of data augmentation and stain color normalization in convolutional neural networks for computational pathology. *Medical Image Analysis*, *58*, 101544. https://doi.org/10.1016/j.media.2019.101544",
 }
 FIGURES = {f"FIGURE {i}.": f"figures/{n}.png" for i, n in enumerate(
     ["Figure1_data_and_design", "Figure2_search_and_training", "Figure3_internal_test", "Figure4_external_validation"], 1)}
@@ -29,7 +29,7 @@ M = S["models"]
 pk = S["primary_model"]
 P = M[pk]
 PI, PE = P["internal"], P["external"]
-NAME = {"selected": "GSECA-selected", "default": "a-priori"}
+NAME = {"selected": "GSECA-selected", "default": "fixed"}
 SHARED = [c for c in C.CLASSES if c in C.BARC_SHARED.values()]
 NICE = {"basophil": "basophils", "erythroblast": "erythroblasts", "monocyte": "monocytes", "myeloblast": "myeloblasts",
         "seg_neutrophil": "segmented neutrophils"}
@@ -87,7 +87,7 @@ if not C.SMOKE:                                      # the text describes comple
              if (M[k]["n_seeds"] if k in M else 0) + len(div[k]) != len(seeds)}
     assert not short, f"unfinished runs (finished, planned): {short}"
     assert len(S["code_versions"]) == 1, f"training runs come from different code versions: {S['code_versions']}"
-DESC = {"default": "a-priori configuration", "selected": "GSECA-selected configuration", "background_only": "centre-masked control",
+DESC = {"default": "fixed configuration", "selected": "GSECA-selected configuration", "background_only": "centre-masked control",
         "cell_only": "surround-masked control", "no_colour_aug": "control without colour augmentation"}
 dv = [f"seed {s} of the {DESC[k]}" for k, ss in div.items() for s in ss]
 V0 = {"final_diverged_sentence": (f"Training diverged for {len(dv)} run{'s' if len(dv) > 1 else ''} ({'; '.join(dv)}); "
@@ -192,16 +192,16 @@ pr = S["paired"].get("selected_vs_default")
 if DF:
     V.update(df_bal=pct(DF["internal"]["balanced_accuracy"]), df_bal_ci=ci(DF["internal"]["balanced_accuracy_ci"]),
              df_ext_bal=pct(DF["external"]["balanced_accuracy"]), df_ext_bal_ci=ci(DF["external"]["balanced_accuracy_ci"]))
-    V["cmp_int_sentence"] = paired_sentence(pr, "GSECA-selected", "a-priori", "internal test set", "internal") if pr else ""
-    V["cmp_ext_sentence"] = paired_sentence(pr, "GSECA-selected", "a-priori", "external images", "external").replace("On the", "on the", 1) if pr else ""
-else:                                                    # every run of the a-priori configuration diverged
+    V["cmp_int_sentence"] = paired_sentence(pr, "GSECA-selected", "fixed", "internal test set", "internal") if pr else ""
+    V["cmp_ext_sentence"] = paired_sentence(pr, "GSECA-selected", "fixed", "external images", "external").replace("On the", "on the", 1) if pr else ""
+else:                                                    # every run of the fixed configuration diverged
     V.update(df_bal="– (all runs diverged)", df_bal_ci="–", df_ext_bal="– (all runs diverged)", df_ext_bal_ci="–",
              cmp_int_sentence="", cmp_ext_sentence="no comparison is possible.")
 V["frozen_full_bal"] = f"a balanced accuracy of {pct(F['full']['balanced_accuracy'])}"
 EXT4 = ["basophil", "erythroblast", "monocyte", "seg_neutrophil"]
 if DF:
     dpc = DF["external"]["per_class"]
-    V["ext_df_recall_sentence"] = ("The external recall of the a-priori configuration was " + ", ".join(f"{pct(dpc[c]['recall'])} for {NICE[c]}" for c in EXT4[:-1])
+    V["ext_df_recall_sentence"] = ("The external recall of the fixed configuration was " + ", ".join(f"{pct(dpc[c]['recall'])} for {NICE[c]}" for c in EXT4[:-1])
                                    + f" and {pct(dpc[EXT4[-1]]['recall'])} for {NICE[EXT4[-1]]}.")
 else:
     V["ext_df_recall_sentence"] = ""
@@ -211,11 +211,9 @@ if DF and pr:
     _sr = M[pk]["seed_summary"]; _dr = DF["seed_summary"]
     below_both = (_sr["balanced_accuracy"]["range"][1] < _dr["balanced_accuracy"]["range"][0]
                   and _sr["external_balanced_accuracy"]["range"][1] < _dr["external_balanced_accuracy"]["range"][0])
-    V["abstract_df_sentence"] = (f"A fixed a-priori configuration reached balanced accuracies of {pct(DF['internal']['balanced_accuracy'])} internally and "
-                                 f"{pct(DF['external']['balanced_accuracy'])} externally"
-                                 + ("; every single model of the GSECA-selected configuration was below every single a-priori model on both test "
-                                    "sets, so the study gives no evidence that GSECA improves on a default, and external transfer depended strongly "
-                                    "on the training configuration." if below_both else "."))
+    V["abstract_df_sentence"] = (f"The fixed configuration achieved balanced accuracies of {pct(DF['internal']['balanced_accuracy'])} internally "
+                                 f"and {pct(DF['external']['balanced_accuracy'])} externally."
+                                 + (" On both sets, each selected run had lower balanced accuracy than every fixed run." if below_both else ""))
 else:
     V["abstract_df_sentence"] = ""
 V["frozen_ext_bal"] = f"an external balanced accuracy of {pct(F['full']['external']['balanced_accuracy'])}"
@@ -246,17 +244,17 @@ V["unm_class_sentence"] = (("Scale matching helped " + " and ".join(f"{NICE[c]} 
 ctl_seed_text = seed_list(C.CONTROL_SEEDS)
 V["ctl_seed_list"] = ctl_seed_text
 pn = S["paired"].get("default_control_seeds_vs_no_colour_aug")
-V["noaug_sentence"] = (f"Trained without colour augmentation (a-priori configuration, {seed_list(pn['seeds'])}), the network reached an internal "
+V["noaug_sentence"] = (f"Trained without colour augmentation (fixed configuration, {seed_list(pn['seeds'])}), the network reached an internal "
                        f"balanced accuracy of {pct(pn['b_internal_balanced_accuracy'])} and an external balanced accuracy of "
                        f"{pct(pn['b_external_balanced_accuracy'])}, and it called {pct(pn['b_external_called_blast_rate'])} of the external cells "
                        f"myeloblasts, compared with {pct(pn['a_internal_balanced_accuracy'])}, {pct(pn['a_external_balanced_accuracy'])} and {pct(pn['a_external_called_blast_rate'])} with "
                        f"colour augmentation and the same seeds (difference in external balanced accuracy, without minus with augmentation, "
                        f"{sg(-100 * pn['external_balanced_accuracy']['difference'])} percentage points, 95% CI "
                        f"{sg(-100 * pn['external_balanced_accuracy']['ci'][1])} to {sg(-100 * pn['external_balanced_accuracy']['ci'][0])})."
-                       if pn else "The control without colour augmentation could not be estimated because its runs or those of the a-priori "
+                       if pn else "The control without colour augmentation could not be estimated because its runs or those of the fixed "
                        "configuration diverged.")
 
-# controls: each compared with the a-priori configuration over the seeds that finished on both sides
+# controls: each compared with the fixed configuration over the seeds that finished on both sides
 MISSING = "– (all runs diverged)"
 bgm, cem = M.get("background_only"), M.get("cell_only")
 pbg, pce = S["paired"].get("default_control_seeds_vs_background_only"), S["paired"].get("default_control_seeds_vs_cell_only")
@@ -288,7 +286,7 @@ V["mask_qc_sentence"] = (f"In every Munich class, on average at most {pct(max(q[
                          "image, so the surround-masked input still contains much of the background near the cell. The two inputs therefore "
                          "separate the centre of the image from its surround rather than the cell from the background.")
 
-pm_name_txt = "GSECA-selected" if pk == "selected" else "a-priori"
+pm_name_txt = "GSECA-selected" if pk == "selected" else "fixed"
 # single-model (seed) ranges: the intervals condition on the trained networks
 def seed_rng(k, key):
     r = M[k]["seed_summary"][key]
@@ -308,10 +306,10 @@ def single_shared4(model_key):
 if DF:
     d_lo, d_hi, d_mn = seed_rng("default", "external_balanced_accuracy")
     V["ext_seed_sentence"] = (f"Single models of the {pm_name_txt} configuration reached external balanced accuracies of {100 * s_lo:.1f}–{pct(s_hi)} "
-                              f"(mean {pct(s_mn)}), and single models of the a-priori configuration {100 * d_lo:.1f}–{pct(d_hi)} (mean {pct(d_mn)})"
-                              + ("; every single model of the selected configuration was below every single model of the a-priori configuration"
+                              f"(mean {pct(s_mn)}), and single models of the fixed configuration {100 * d_lo:.1f}–{pct(d_hi)} (mean {pct(d_mn)})"
+                              + ("; every single model of the selected configuration was below every single model of the fixed configuration"
                                  if s_hi < d_lo else "")
-                              + (". Averaging the probabilities over seeds raised the external balanced accuracy of the a-priori configuration above "
+                              + (". Averaging the probabilities over seeds raised the external balanced accuracy of the fixed configuration above "
                                  "that of each of its single models." if DF["external"]["balanced_accuracy"] > d_hi else "."))
 else:
     V["ext_seed_sentence"] = ""
@@ -323,7 +321,7 @@ _bal_ok, _calls_ok = PE["balanced_accuracy"] >= K["external_balanced_accuracy"],
 V["abstract_claim_clause"] = (f"{'at or above' if _bal_ok else 'below'} the pre-specified {V['claim_ext_bal']} required to claim transfer")
 V["abstract_calls_clause"] = f"(limit {V['claim_ext_calls']})"
 _df_ok = bool(DF) and DF["external"]["balanced_accuracy"] >= K["external_balanced_accuracy"] and DF["external"]["called_blast_rate"] <= K["external_blast_calls"]
-V["df_criteria_sentence"] = ("The a-priori configuration met both external criteria, but because it was not the primary model, transfer is not claimed."
+V["df_criteria_sentence"] = ("The fixed configuration met both external criteria, but because it was not the primary model, transfer is not claimed."
                              if _df_ok and not (_bal_ok and _calls_ok) else "")
 V["claim_result_sentence"] = (f"The internal criteria fixed in advance (Section 3.5) were {'met' if _int_ok else 'not met'}; of the external criteria, "
                               f"the proportion of normal cells called myeloblasts ({pct(PE['called_blast_rate'])}) was {'within' if _calls_ok else 'above'} "
@@ -343,7 +341,7 @@ og_ = PE["other_groups"]
 V["abstract_other_sentence"] = (f"Of normal cell types absent from training, {pct(og_['lymphocyte']['called_blast_rate'])} of lymphocytes and "
                                 f"{pct(og_['promyelocyte']['called_blast_rate'])} of promyelocytes were called myeloblasts.")
 pn_ = S["paired"].get("default_control_seeds_vs_no_colour_aug")
-V["disc_aug_sentence"] = (f"Colour augmentation was associated with much better external transfer of the a-priori configuration ({seed_list(pn_['seeds'])}: "
+V["disc_aug_sentence"] = (f"Colour augmentation was associated with much better external transfer of the fixed configuration ({seed_list(pn_['seeds'])}: "
                           f"{pct(pn_['a_external_balanced_accuracy'])} with and {pct(pn_['b_external_balanced_accuracy'])} without it), but the selected "
                           "configuration, which was also trained with it, still transferred poorly. "
                           if pn_ and -pn_["external_balanced_accuracy"]["ci"][1] < -0.05 and PE["balanced_accuracy"] < K["external_balanced_accuracy"] else "")
@@ -356,7 +354,7 @@ V["disc_transfer_sentence"] = (
      "Over the same four classes, balanced accuracy was similar on the external images and on the internal test set. ")
     + "The two sites differ in laboratory, staining, imaging system, donors and annotators at once, so this comparison cannot assign "
       "the difference to any one of them. "
-    + ((lambda g2, gs: f"With the a-priori configuration the corresponding difference was {abs(100 * g2):.1f} percentage points for the "
+    + ((lambda g2, gs: f"With the fixed configuration the corresponding difference was {abs(100 * g2):.1f} percentage points for the "
         f"seed-averaged model and {100 * gs:.1f} percentage points on average for its single models, so the size of the drop depended on how the "
         "network was trained and not on the site difference alone." if abs(gap) - max(abs(g2), abs(gs)) > 0.05 else "")
        (DF["internal"]["balanced_accuracy_shared4"] - DF["external"]["balanced_accuracy"],
@@ -387,11 +385,11 @@ if pr:
     inside = pb["ci"][0] <= 0 <= pb["ci"][1]
     sm = pr["seed_matched_balanced_accuracy_differences"]
     di_lo, di_hi, _ = seed_rng("default", "balanced_accuracy")
-    seeds_txt = (f"; each of the {len(M[pk]['seeds'])} selected single models was below each of the {len(M['default']['seeds'])} a-priori single models "
+    seeds_txt = (f"; each of the {len(M[pk]['seeds'])} selected single models was below each of the {len(M['default']['seeds'])} fixed single models "
                  f"({100 * si_lo:.1f}–{pct(si_hi)} versus {100 * di_lo:.1f}–{pct(di_hi)})" if si_hi < di_lo else
-                 f"; single models reached {100 * si_lo:.1f}–{pct(si_hi)} (selected) and {100 * di_lo:.1f}–{pct(di_hi)} (a-priori)")
+                 f"; single models reached {100 * si_lo:.1f}–{pct(si_hi)} (selected) and {100 * di_lo:.1f}–{pct(di_hi)} (fixed)")
     txt = (f"The GSECA-selected configuration had an internal balanced accuracy {abs(100 * pb['difference']):.1f} percentage points "
-           f"{'lower' if pb['difference'] < 0 else 'higher'} than the a-priori configuration (difference {sg(100 * pb['difference'])}, 95% CI {sg(100 * pb['ci'][0])} to {sg(100 * pb['ci'][1])}, paired bootstrap; "
+           f"{'lower' if pb['difference'] < 0 else 'higher'} than the fixed configuration (difference {sg(100 * pb['difference'])}, 95% CI {sg(100 * pb['ci'][0])} to {sg(100 * pb['ci'][1])}, paired bootstrap; "
            f"{'the interval includes zero' if inside else 'the interval excludes zero'}){seeds_txt}. On the external images the difference "
            f"was {sg(100 * pe['difference'])} percentage points ({sg(100 * pe['ci'][0])} to {sg(100 * pe['ci'][1])}). ")
     if DF:
@@ -400,7 +398,7 @@ if pr:
         big = [c for c in diffs if dpc[c]["recall"] - spc[c]["recall"] >= 0.10][:2]
         if big and pe["difference"] < 0:
             txt += ("Most of this external difference came from " + " and ".join(
-                f"{NICE[c]} ({pct(spc[c]['recall'])} recognised by the selected and {pct(dpc[c]['recall'])} by the a-priori configuration)"
+                f"{NICE[c]} ({pct(spc[c]['recall'])} recognised by the selected and {pct(dpc[c]['recall'])} by the fixed configuration)"
                 for c in big) + ". ")
     cand = [r for r in log if not r["diverged"] and np.isfinite(r["val_loss_balanced"])]
     best_b = min(cand, key=lambda r: r["val_loss_balanced"])
@@ -416,7 +414,7 @@ if pr:
     sel_name = "selected" if "selected" in fin.index else None
     if sel_name and "default" in fin.index and fin["default"] < fin[sel_name]:
         V["val_loss_final"] = {k: float(fin[k]) for k in ("default", sel_name)}
-        txt += (f"A second post-hoc observation on validation data: even by the search criterion, the final runs of the a-priori "
+        txt += (f"A second post-hoc observation on validation data: even by the search criterion, the final runs of the fixed "
                 f"configuration had a lower mean validation loss ({fin['default']:.3f}) than those of the selected configuration "
                 f"({fin[sel_name]:.3f}, against a single-seed search value of {G['val_loss']:.3f}). The leading candidates of the search "
                 "differed by about as much as runs with different seeds, so evaluating each candidate with one seed limited the search. ")
@@ -426,42 +424,35 @@ if pr:
         V["disc_frozen_sentence"] = (f"Externally, the selected configuration ({pct(PE['balanced_accuracy'])}) was {'only ' if PE['balanced_accuracy'] > fe else ''}"
                 f"{abs(100 * (PE['balanced_accuracy'] - fe)):.1f} percentage points {'above' if PE['balanced_accuracy'] > fe else 'below'} frozen ImageNet "
                 f"features with a logistic head ({pct(fe)}). ")
-    txt += ("The comparisons with the a-priori configuration set one selected configuration against one fixed alternative, which differs in "
+    txt += ("The comparisons with the fixed configuration set one selected configuration against one fixed alternative, which differs in "
             "three hyperparameters at once, so they do not show whether GSECA is better or worse than other search methods with the same budget. ")
     V["disc_search_phrase"] = txt
 else:
-    V["disc_search_phrase"] = "The hyperparameter search could not be compared with the a-priori configuration, because no seed finished for both."
+    V["disc_search_phrase"] = "The hyperparameter search could not be compared with the fixed configuration, because no seed finished for both."
 
 # conclusion: wording fixed in advance by the thresholds in config.CLAIM
 K = C.CLAIM
 internal_ok = bl["sensitivity"] >= K["blast_sensitivity"] and bl["specificity"] >= K["blast_specificity"]
 external_ok = PE["called_blast_rate"] <= K["external_blast_calls"] and PE["balanced_accuracy"] >= K["external_balanced_accuracy"]
-head = (f"A fine-tuned InceptionV3, with hyperparameters chosen by GSECA on validation data, recognised myeloblasts among single-cell images of peripheral blood from one hospital with a sensitivity of "
-        f"{pct(bl['sensitivity'])} and a specificity of {pct(bl['specificity'])}; on images of normal cells from another hospital it "
-        f"reached a balanced accuracy of {pct(PE['balanced_accuracy'])}, {'at or above' if PE['balanced_accuracy'] >= K['external_balanced_accuracy'] else 'below'} "
-        f"the {100 * K['external_balanced_accuracy']:.0f}% fixed in advance for claiming transfer, and called {pct(PE['called_blast_rate'])} of them myeloblasts. ")
+head = (f"In Munich, the selected ensemble identified myeloblasts with {pct(bl['sensitivity'])} sensitivity and "
+        f"{pct(bl['specificity'])} specificity. In Barcelona, balanced accuracy across the four shared classes was "
+        f"{pct(PE['balanced_accuracy'])}, {'at or above' if PE['balanced_accuracy'] >= K['external_balanced_accuracy'] else 'below'} "
+        f"the {100 * K['external_balanced_accuracy']:.0f}% fixed in advance for claiming transfer. ")
 pe_c = pr["external_balanced_accuracy"] if (DF and pr) else None
 _worse = bool(DF) and (M[pk]["seed_summary"]["balanced_accuracy"]["range"][1] < DF["seed_summary"]["balanced_accuracy"]["range"][0]
                        and M[pk]["seed_summary"]["external_balanced_accuracy"]["range"][1] < DF["seed_summary"]["external_balanced_accuracy"]["range"][0])
-V["conclusion_df_sentence"] = ((f"The a-priori configuration, trained on the same data, reached an external balanced accuracy of "
-                               f"{pct(DF['external']['balanced_accuracy'])}, so transfer to another laboratory depended strongly on how the "
-                               "network was trained, and the size of the external drop could not be predicted from internal accuracy or from the validation loss "
-                               "used for selection. "
+V["conclusion_df_sentence"] = ((f"The fixed configuration reached {pct(DF['external']['balanced_accuracy'])} on the same external images. "
                                if pe_c and abs(pe_c["difference"]) >= 0.05 and not pe_c["ci"][0] <= 0 <= pe_c["ci"][1] else "")
-                               + ("In this study every single model of the GSECA-selected configuration was below every single model of a fixed a-priori "
-                                  "configuration, internally and externally, so the study gives no evidence that GSECA improves on a conventional default. "
-                                  if _worse else ""))
+                              + ("On both sets, each selected run had lower balanced accuracy than every fixed run. " if _worse else ""))
 V["conclusion_branch"] = "internal+external" if internal_ok and external_ok else "internal only" if internal_ok else "neither"
 V["conclusion_sentence"] = head + {
     "internal+external": "These results are consistent with single-cell blast recognition as one component of automated cytomorphology, "
                          "although the image-level split and possible cues from the smear background may make the internal results optimistic. ",
-    "internal only": "These results are consistent with single-cell blast recognition within one collection, although the image-level split "
-                     "and possible cues from the smear background may make them optimistic; the results on images from another laboratory indicate "
-                     "that a network developed at one site has to be checked at each new site before it is used there. ",
+    "internal only": "The internal image-level results therefore did not establish transfer to a second laboratory. ",
     "neither": "At this level of performance the network is not yet suitable as a component of automated blast recognition. ",
 }[V["conclusion_branch"]] + V["conclusion_df_sentence"] + (f"Normal cell types outside the five classes were often called myeloblasts (lymphocytes "
     f"{pct(PE['other_groups']['lymphocyte']['called_blast_rate'])}, promyelocytes {pct(PE['other_groups']['promyelocyte']['called_blast_rate'])}); "
-    "external sensitivity for blasts and patient-level evaluation remain to be established.")
+    "these data cannot establish sensitivity for blasts at another site or diagnostic accuracy in patients.")
 
 # search
 G = S["gseca"]
@@ -515,10 +506,10 @@ for v, lab in [("full", "full image"), ("background", "centre masked"), ("cell",
     ext = (f"{pct(f['external']['balanced_accuracy'])} | {pct(f['external']['called_blast_rate'])}" if "external" in f else "– | –")
     rows.append(f"| Frozen features + logistic regression | {lab} | – | {pct(f['accuracy'])} ({ci(f['accuracy_ci'])}) | "
                 f"{pct(f['balanced_accuracy'])} ({ci(f.get('balanced_accuracy_ci'))}) | {num(f['blast']['auc'])} | {ext} |")
-LAB = {"default": ("Fine-tuned, a-priori configuration", "full image"), "selected": ("Fine-tuned, GSECA-selected", "full image"),
-       "no_colour_aug": ("Fine-tuned, a-priori, no colour augmentation", "full image"),
-       "background_only": ("Fine-tuned, a-priori configuration", "centre masked"), "cell_only": ("Fine-tuned, a-priori configuration", "surround masked")}
-LAB["default_control_seeds"] = (f"Fine-tuned, a-priori configuration, {ctl_seed_text} (comparator of the controls)", "full image")
+LAB = {"default": ("Fine-tuned, fixed configuration", "full image"), "selected": ("Fine-tuned, GSECA-selected", "full image"),
+       "no_colour_aug": ("Fine-tuned, fixed, no colour augmentation", "full image"),
+       "background_only": ("Fine-tuned, fixed configuration", "centre masked"), "cell_only": ("Fine-tuned, fixed configuration", "surround masked")}
+LAB["default_control_seeds"] = (f"Fine-tuned, fixed configuration, {ctl_seed_text} (comparator of the controls)", "full image")
 for k in ["selected", "default", "default_control_seeds", "no_colour_aug", "cell_only", "background_only"]:
     if k in M:
         g = M[k]
@@ -531,7 +522,7 @@ rows.append(f"| {LAB[pk][0]}, external images without scale matching | full imag
             f"{pct(u['balanced_accuracy'])} | {pct(u['called_blast_rate'])} |")
 rows.append(f"\nInternal test set n = {PI['n']:,} (five classes); external images n = {PE['n']:,} (four classes, scale-matched unless stated). "
             "Fine-tuned models: probabilities averaged over the listed seeds. "
-            + ("The controls are compared with the a-priori configuration averaged over the same seeds. "
+            + ("The controls are compared with the fixed configuration averaged over the same seeds. "
                if all(M[k]["seeds"] == M["default_control_seeds"]["seeds"] for k in ("no_colour_aug", "cell_only", "background_only")
                       if k in M and "default_control_seeds" in M)
                else "Some runs diverged, so the rows average different seeds; the paired comparisons in the text use only the seeds "

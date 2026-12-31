@@ -89,8 +89,8 @@ if pr:
     below_both = (_sr["balanced_accuracy"]["range"][1] < _dr["balanced_accuracy"]["range"][0]
                   and _sr["external_balanced_accuracy"]["range"][1] < _dr["external_balanced_accuracy"]["range"][0])
     check("claim", "abstract and conclusion 'every single model below' match the seed ranges",
-          ("every single model of the GSECA-selected" in V["abstract_df_sentence"]) == below_both
-          and ("every single model of the GSECA-selected" in V["conclusion_sentence"]) == below_both)
+          ("each selected run had lower balanced accuracy than every fixed run" in V["abstract_df_sentence"]) == below_both
+          and ("each selected run had lower balanced accuracy than every fixed run" in V["conclusion_sentence"]) == below_both)
     check("claim", "conclusion a-priori sentence present only if the external difference is clear",
           bool(V["conclusion_df_sentence"]) == strong)
     sm = pr["seed_matched_balanced_accuracy_differences"]
